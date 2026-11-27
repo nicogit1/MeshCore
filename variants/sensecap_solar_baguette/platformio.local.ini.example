@@ -1,0 +1,14 @@
+; Modèle de secrets locaux pour le fork baguette-mesh.
+;
+;   cp variants/sensecap_solar_baguette/platformio.local.ini.example platformio.local.ini
+;
+; platformio.local.ini (à la racine du dépôt) est ignoré par git : NE PAS le commiter.
+;
+; - Le mot de passe admin compilé ne sert qu'au premier démarrage d'un nœud vierge
+;   (ou après "erase") ; ensuite c'est celui enregistré dans /prefs.json qui fait foi.
+; - 15 caractères maximum (champ de 16 octets).
+; - Éviter ' " \ ; un $ doit être doublé ($$) sinon SCons l'interprète.
+
+[baguette_secrets]
+build_flags =
+  -D ADMIN_PASSWORD='"CHANGEZ-MOI"'
